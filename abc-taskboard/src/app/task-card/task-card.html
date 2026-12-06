@@ -1,0 +1,10 @@
+<article class="card" [attr.title]="task.title" [attr.data-priority]="task.priority">
+  <h3>{{ task.title }}</h3>
+  <p>{{ task.description }}</p>
+  <p class="meta">Due {{ task.dueDate }} · Priority {{ task.priority }} · Status {{ task.status }}</p>
+  <button type="button" [disabled]="task.status === 'done'" (click)="markDone($event)">
+    Mark done
+  </button>
+  <input type="text" placeholder="Add a note and press Enter" (keyup.enter)="addNote($event)" />
+  <p class="notes">Notes: {{ notes.length }}</p>
+</article>
