@@ -1,2 +1,18 @@
 .dashboard { display: grid; gap: 1rem; }
 h2 { color: #781c1c; margin: 0; }
+.search { display: flex; flex-direction: column; gap: 0.25rem; max-width: 320px; }
+.search input { padding: 0.4rem; }
+.count { color: #781c1c; margin: 0; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.card { padding: 1rem; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 15%); }
+.card-head { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; }
+.card h3 { margin: 0; font-size: 1.05rem; }
+.card.done h3 { text-decoration: line-through; }
+.card.done { opacity: 0.75; }
+.badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.badge.todo { background: #fef1d9; color: #62151a; }
+.badge.progress { background: #e8a63a; color: #000; }
+.badge.complete { background: #62151a; color: #fff; }
+.meta { color: #781c1c; font-size: 0.9rem; }
+button { background: #62151a; color: #fff; border: 0; border-radius: 6px; padding: 0.4rem 0.9rem; cursor: pointer; }
+.empty { font-style: italic; }

@@ -1,5 +1,40 @@
 <section class="dashboard">
   <h2>{{ heading }}</h2>
   <app-summary-tile />
-  <app-task-card />
+
+  <label class="search">
+    Search titles
+    <input type="search" placeholder="Type to filter" (input)="onSearch($event)" />
+  </label>
+
+  @let visible = filteredTasks();
+  @let count = visible.length;
+  <p class="count">Showing {{ count }} of {{ tasks.length }} tasks</p>
+
+  <div class="list">
+    @for (task of visible; track task.id) {
+      <!-- Card markup lives inline until Lesson 5 adds input() (build constraint C-1). -->
+      <article class="card" [class.done]="task.status === 'done'" [attr.title]="task.title">
+        <div class="card-head">
+          <h3 [style.color]="priorityColor(task.priority)">{{ task.title }}</h3>
+          @switch (task.status) {
+            @case ('todo') { <span class="badge todo">To do</span> }
+            @case ('in-progress') { <span class="badge progress">In progress</span> }
+            @default { <span class="badge complete">Done</span> }
+          }
+        </div>
+        <p>{{ task.description }}</p>
+        @if (task.status !== 'done') {
+          <p class="meta">Due {{ task.dueDate }} · {{ task.priority }} priority</p>
+          <button type="button" (click)="markDone(task)">Mark done</button>
+        } @else if (task.priority === 'high') {
+          <p class="meta">High-priority task completed</p>
+        } @else {
+          <p class="meta">Completed</p>
+        }
+      </article>
+    } @empty {
+      <p class="empty">No tasks match your search.</p>
+    }
+  </div>
 </section>
