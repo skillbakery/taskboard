@@ -24,6 +24,10 @@ This folder is the Angular workspace created with `ng new`.
 - **SummaryTile** — repeats per metric.
 - **TaskCard** — repeats per task.
 
+## State
+
+tasks and search are writable signals; all tiles are computed; the effect only logs. This keeps one source of truth in the signals and derives everything else.
+
 ## Run it
 
 ```

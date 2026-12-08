@@ -16,3 +16,9 @@ h2 { color: #781c1c; margin: 0; }
 .meta { color: #781c1c; font-size: 0.9rem; }
 button { background: #62151a; color: #fff; border: 0; border-radius: 6px; padding: 0.4rem 0.9rem; cursor: pointer; }
 .empty { font-style: italic; }
+.tiles { display: flex; gap: 1rem; flex-wrap: wrap; }
+.tile { flex: 1; min-width: 110px; display: flex; flex-direction: column; align-items: center; padding: 1rem; border-radius: 12px; background: #fef1d9; }
+.value { font-size: 2rem; font-weight: bold; color: #62151a; }
+.label { color: #781c1c; }
+.toolbar { display: flex; align-items: end; gap: 1rem; flex-wrap: wrap; }
+button.secondary { background: #fff; color: #62151a; border: 1px solid #62151a; }
