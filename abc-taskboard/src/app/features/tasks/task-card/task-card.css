@@ -10,3 +10,6 @@ h3 { margin: 0; font-size: 1rem; }
 .badge.complete { background: #62151a; color: #fff; }
 .meta { color: #781c1c; font-size: 0.85rem; }
 button { background: #62151a; color: #fff; border: 0; border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer; }
+.desc { margin: 0.4rem 0; font-size: 0.9rem; }
+.due { font-weight: bold; }
+.due.overdue { color: #e84c22; }

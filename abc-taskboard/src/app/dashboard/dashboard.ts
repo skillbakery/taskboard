@@ -1,4 +1,5 @@
 import { Component, computed, effect, signal } from '@angular/core';
+import { PercentPipe } from '@angular/common';
 import { Task, TaskStatus } from '../models/task';
 import { SAMPLE_TASKS } from '../models/sample-tasks';
 import { daysFromToday } from '../models/dates';
@@ -10,7 +11,7 @@ import { TaskDetail } from '../features/tasks/task-detail/task-detail';
 /** Container: owns the state, passes it down with inputs, handles events from children. */
 @Component({
   selector: 'app-dashboard',
-  imports: [SummaryTile, Panel, TaskList, TaskDetail],
+  imports: [SummaryTile, Panel, TaskList, TaskDetail, PercentPipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
@@ -31,8 +32,9 @@ export class Dashboard {
     const today = daysFromToday(0);
     return this.tasks().filter(t => t.status !== 'done' && t.dueDate < today).length;
   });
+  // A ratio between 0 and 1: the percent pipe formats it for display.
   protected readonly completion = computed(() =>
-    this.total() === 0 ? 0 : Math.round((this.doneCount() / this.total()) * 100)
+    this.total() === 0 ? 0 : this.doneCount() / this.total()
   );
 
   constructor() {

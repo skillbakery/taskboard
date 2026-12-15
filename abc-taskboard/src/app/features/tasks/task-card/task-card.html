@@ -1,20 +1,23 @@
 @let t = task();
-<article class="card" [class.done]="t.status === 'done'" [class.active]="active()"
+<article class="card" [appPriorityHighlight]="t.priority"
+         [class.done]="t.status === 'done'" [class.active]="active()"
          [attr.title]="t.title" (click)="picked.emit(t.id)">
   <div class="card-head">
-    <h3 [style.color]="priorityColor(t.priority)">{{ t.title }}</h3>
+    <h3>{{ t.title }}</h3>
     @switch (t.status) {
       @case ('todo') { <span class="badge todo">To do</span> }
       @case ('in-progress') { <span class="badge progress">In progress</span> }
       @default { <span class="badge complete">Done</span> }
     }
   </div>
+  <p class="desc">{{ t.description | slice: 0 : 60 }}{{ t.description.length > 60 ? '…' : '' }}</p>
+  <p class="meta">
+    <span class="due" [class.overdue]="(t.dueDate | dueStatus: t.status) === 'Overdue'">
+      {{ t.dueDate | dueStatus: t.status }}
+    </span>
+    · {{ t.dueDate | date: 'mediumDate' }} · {{ t.priority | titlecase }}
+  </p>
   @if (t.status !== 'done') {
-    <p class="meta">Due {{ t.dueDate }} · {{ t.priority }} priority</p>
     <button type="button" (click)="complete($event)">Mark done</button>
-  } @else if (t.priority === 'high') {
-    <p class="meta">High-priority task completed</p>
-  } @else {
-    <p class="meta">Completed</p>
   }
 </article>

@@ -6,7 +6,7 @@
     <app-summary-tile label="Open" [value]="openCount()" />
     <app-summary-tile label="Done" [value]="doneCount()" />
     <app-summary-tile label="Overdue" [value]="overdueCount()" />
-    <app-summary-tile label="Complete" [value]="completion() + '%'" />
+    <app-summary-tile label="Complete" [value]="(completion() | percent: '1.0-0')??'0%'" />
   </div>
 
   <label class="search">

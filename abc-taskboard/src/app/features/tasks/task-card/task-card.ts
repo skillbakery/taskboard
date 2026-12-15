@@ -1,9 +1,12 @@
 import { Component, input, output } from '@angular/core';
-import { Task, TaskPriority } from '../../../models/task';
+import { DatePipe, SlicePipe, TitleCasePipe } from '@angular/common';
+import { Task } from '../../../models/task';
+import { DueStatusPipe } from '../../../shared/pipes/due-status-pipe';
+import { PriorityHighlight } from '../../../shared/directives/priority-highlight';
 
-/** Presentational: shows one task, reports clicks. Holds no state of its own. */
 @Component({
   selector: 'app-task-card',
+  imports: [DatePipe, SlicePipe, TitleCasePipe, DueStatusPipe, PriorityHighlight],
   templateUrl: './task-card.html',
   styleUrl: './task-card.css'
 })
@@ -13,12 +16,8 @@ export class TaskCard {
   readonly picked = output<number>();
   readonly completed = output<number>();
 
-  protected priorityColor(priority: TaskPriority): string {
-    return priority === 'high' ? '#e84c22' : priority === 'medium' ? '#b7791f' : '#555555';
-  }
-
   protected complete(event: MouseEvent): void {
-    event.stopPropagation(); // don't also select the card
+    event.stopPropagation();
     this.completed.emit(this.task().id);
   }
 }
