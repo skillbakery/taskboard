@@ -1,0 +1,15 @@
+@let t = task();
+<div class="detail">
+  <h4>{{ t.title }}</h4>
+  <p>{{ t.description }}</p>
+  <dl>
+    <dt>Priority</dt><dd>{{ t.priority }}</dd>
+    <dt>Due</dt><dd>{{ t.dueDate }}</dd>
+  </dl>
+  <app-status-picker [(value)]="status" />
+  <p class="preview">Selected status: {{ status() }}</p>
+  <div class="actions">
+    <button type="button" [disabled]="status() === t.status" (click)="save()">Save status</button>
+    <button type="button" class="secondary" (click)="closed.emit()">Close</button>
+  </div>
+</div>

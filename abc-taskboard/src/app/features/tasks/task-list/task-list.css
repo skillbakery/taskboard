@@ -1,0 +1,2 @@
+.list { display: grid; gap: 0.75rem; }
+.empty { font-style: italic; }

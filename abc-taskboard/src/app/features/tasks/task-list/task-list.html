@@ -1,0 +1,11 @@
+<div class="list">
+  @for (t of tasks(); track t.id) {
+    <app-task-card
+      [task]="t"
+      [active]="t.id === selectedId()"
+      (picked)="taskPicked.emit($event)"
+      (completed)="taskCompleted.emit($event)" />
+  } @empty {
+    <p class="empty">No tasks match your search.</p>
+  }
+</div>

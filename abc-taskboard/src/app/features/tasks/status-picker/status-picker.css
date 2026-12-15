@@ -1,0 +1,3 @@
+.picker { display: inline-flex; border: 1px solid #62151a; border-radius: 8px; overflow: hidden; }
+button { background: #fff; color: #62151a; border: 0; padding: 0.35rem 0.8rem; cursor: pointer; }
+button.on { background: #62151a; color: #fff; }

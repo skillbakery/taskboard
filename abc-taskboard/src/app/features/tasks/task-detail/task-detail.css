@@ -1,0 +1,9 @@
+h4 { margin: 0 0 0.5rem; color: #781c1c; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; }
+dt { font-weight: bold; }
+dd { margin: 0; }
+.preview { color: #781c1c; }
+.actions { display: flex; gap: 0.5rem; }
+button { background: #62151a; color: #fff; border: 0; border-radius: 6px; padding: 0.4rem 0.9rem; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: #fff; color: #62151a; border: 1px solid #62151a; }

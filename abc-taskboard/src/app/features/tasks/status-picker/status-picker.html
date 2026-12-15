@@ -1,0 +1,8 @@
+<div class="picker" role="radiogroup" aria-label="Task status">
+  @for (o of options; track o.value) {
+    <button type="button" role="radio" [attr.aria-checked]="value() === o.value"
+            [class.on]="value() === o.value" (click)="value.set(o.value)">
+      {{ o.label }}
+    </button>
+  }
+</div>

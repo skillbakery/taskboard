@@ -1,0 +1,12 @@
+.card { padding: 0.9rem; border-radius: 10px; background: #fff; border: 2px solid transparent; box-shadow: 0 1px 4px rgb(0 0 0 / 15%); cursor: pointer; }
+.card.active { border-color: #e8a63a; }
+.card-head { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; }
+h3 { margin: 0; font-size: 1rem; }
+.card.done h3 { text-decoration: line-through; }
+.card.done { opacity: 0.75; }
+.badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.badge.todo { background: #fef1d9; color: #62151a; }
+.badge.progress { background: #e8a63a; color: #000; }
+.badge.complete { background: #62151a; color: #fff; }
+.meta { color: #781c1c; font-size: 0.85rem; }
+button { background: #62151a; color: #fff; border: 0; border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer; }

@@ -1,49 +1,41 @@
 <section class="dashboard">
-  <h2>{{ heading }}</h2>
+  <h2>Dashboard</h2>
 
-  <!-- Tiles bound to computed signals. Lab 5 moves each into a reusable summary-tile (C-2). -->
   <div class="tiles">
-    <div class="tile"><span class="value">{{ total() }}</span><span class="label">Total</span></div>
-    <div class="tile"><span class="value">{{ openCount() }}</span><span class="label">Open</span></div>
-    <div class="tile"><span class="value">{{ doneCount() }}</span><span class="label">Done</span></div>
-    <div class="tile"><span class="value">{{ overdueCount() }}</span><span class="label">Overdue</span></div>
-    <div class="tile"><span class="value">{{ completion() }}%</span><span class="label">Complete</span></div>
+    <app-summary-tile label="Total" [value]="total()" />
+    <app-summary-tile label="Open" [value]="openCount()" />
+    <app-summary-tile label="Done" [value]="doneCount()" />
+    <app-summary-tile label="Overdue" [value]="overdueCount()" />
+    <app-summary-tile label="Complete" [value]="completion() + '%'" />
   </div>
 
-  <div class="toolbar">
-    <label class="search">
-      Search titles
-      <input type="search" placeholder="Type to filter" [value]="search()" (input)="onSearch($event)" />
-    </label>
-    <button type="button" class="secondary" (click)="reset()">Reset sample data</button>
-  </div>
+  <label class="search">
+    Search titles
+    <input type="search" placeholder="Type to filter" [value]="search()" (input)="onSearch($event)" />
+  </label>
 
-  @let count = filtered().length;
-  <p class="count">Showing {{ count }} of {{ total() }} tasks</p>
+  <div class="layout">
+    <app-panel>
+      <h3 panel-header>Tasks ({{ filtered().length }} of {{ total() }})</h3>
+      <app-task-list panel-body
+        [tasks]="filtered()"
+        [selectedId]="selectedId()"
+        (taskPicked)="selectedId.set($event)"
+        (taskCompleted)="markDone($event)" />
+    </app-panel>
 
-  <div class="list">
-    @for (task of filtered(); track task.id) {
-      <article class="card" [class.done]="task.status === 'done'" [attr.title]="task.title">
-        <div class="card-head">
-          <h3 [style.color]="priorityColor(task.priority)">{{ task.title }}</h3>
-          @switch (task.status) {
-            @case ('todo') { <span class="badge todo">To do</span> }
-            @case ('in-progress') { <span class="badge progress">In progress</span> }
-            @default { <span class="badge complete">Done</span> }
-          }
-        </div>
-        <p>{{ task.description }}</p>
-        @if (task.status !== 'done') {
-          <p class="meta">Due {{ task.dueDate }} · {{ task.priority }} priority</p>
-          <button type="button" (click)="markDone(task.id)">Mark done</button>
-        } @else if (task.priority === 'high') {
-          <p class="meta">High-priority task completed</p>
+    <app-panel>
+      <h3 panel-header>Details</h3>
+      <div panel-body>
+        @if (selected(); as task) {
+          <app-task-detail
+            [task]="task"
+            (statusChange)="setStatus(task.id, $event)"
+            (closed)="selectedId.set(null)" />
         } @else {
-          <p class="meta">Completed</p>
+          <p class="hint">Select a task to see its details.</p>
         }
-      </article>
-    } @empty {
-      <p class="empty">No tasks match your search.</p>
-    }
+      </div>
+    </app-panel>
   </div>
 </section>
