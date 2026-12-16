@@ -1,8 +1,8 @@
-import { Component, input, output } from '@angular/core';
-import { Task } from '../../../models/task';
+import { Component, inject } from '@angular/core';
 import { TaskCard } from '../task-card/task-card';
+import { TaskService } from '../../../core/services/task-service';
 
-/** Presentational: renders cards for the tasks it is given and forwards their events. */
+/** Reads tasks straight from TaskService: the tasks input and both outputs are no longer needed. */
 @Component({
   selector: 'app-task-list',
   imports: [TaskCard],
@@ -10,8 +10,5 @@ import { TaskCard } from '../task-card/task-card';
   styleUrl: './task-list.css'
 })
 export class TaskList {
-  readonly tasks = input.required<Task[]>();
-  readonly selectedId = input<number | null>(null);
-  readonly taskPicked = output<number>();
-  readonly taskCompleted = output<number>();
+  protected readonly svc = inject(TaskService);
 }

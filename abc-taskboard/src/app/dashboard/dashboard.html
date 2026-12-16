@@ -2,36 +2,29 @@
   <h2>Dashboard</h2>
 
   <div class="tiles">
-    <app-summary-tile label="Total" [value]="total()" />
-    <app-summary-tile label="Open" [value]="openCount()" />
-    <app-summary-tile label="Done" [value]="doneCount()" />
-    <app-summary-tile label="Overdue" [value]="overdueCount()" />
-    <app-summary-tile label="Complete" [value]="(completion() | percent: '1.0-0')??'0%'" />
+    <app-summary-tile label="Total" [value]="svc.total()" />
+    <app-summary-tile label="Open" [value]="svc.openCount()" />
+    <app-summary-tile label="Done" [value]="svc.doneCount()" />
+    <app-summary-tile label="Overdue" [value]="svc.overdueCount()" />
+    <app-summary-tile label="Complete" [value]="(svc.completion() | percent: '1.0-0')??'0%'" />
   </div>
 
   <label class="search">
     Search titles
-    <input type="search" placeholder="Type to filter" [value]="search()" (input)="onSearch($event)" />
+    <input type="search" placeholder="Type to filter" [value]="svc.search()" (input)="onSearch($event)" />
   </label>
 
   <div class="layout">
     <app-panel>
-      <h3 panel-header>Tasks ({{ filtered().length }} of {{ total() }})</h3>
-      <app-task-list panel-body
-        [tasks]="filtered()"
-        [selectedId]="selectedId()"
-        (taskPicked)="selectedId.set($event)"
-        (taskCompleted)="markDone($event)" />
+      <h3 panel-header>Tasks ({{ svc.filtered().length }} of {{ svc.total() }})</h3>
+      <app-task-list panel-body />
     </app-panel>
 
     <app-panel>
       <h3 panel-header>Details</h3>
       <div panel-body>
-        @if (selected(); as task) {
-          <app-task-detail
-            [task]="task"
-            (statusChange)="setStatus(task.id, $event)"
-            (closed)="selectedId.set(null)" />
+        @if (svc.selected()) {
+          <app-task-detail />
         } @else {
           <p class="hint">Select a task to see its details.</p>
         }

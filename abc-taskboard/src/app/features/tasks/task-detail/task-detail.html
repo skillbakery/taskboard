@@ -1,16 +1,17 @@
-@let t = task();
-<div class="detail">
-  <h4>{{ t.title | uppercase }}</h4>
-  <p>{{ t.description }}</p>
-  <dl>
-    <dt>Priority</dt><dd>{{ t.priority | titlecase }}</dd>
-    <dt>Status</dt><dd>{{ t.status | titlecase }}</dd>
-    <dt>Due</dt><dd>{{ t.dueDate | date: 'fullDate' }} ({{ t.dueDate | dueStatus: t.status }})</dd>
-  </dl>
-  <app-status-picker [(value)]="status" />
-  <p class="preview">Selected status: {{ status() | titlecase }}</p>
-  <div class="actions">
-    <button type="button" [disabled]="status() === t.status" (click)="save()">Save status</button>
-    <button type="button" class="secondary" (click)="closed.emit()">Close</button>
+@if (svc.selected(); as t) {
+  <div class="detail">
+    <h4>{{ t.title | uppercase }}</h4>
+    <p>{{ t.description }}</p>
+    <dl>
+      <dt>Priority</dt><dd>{{ t.priority | titlecase }}</dd>
+      <dt>Status</dt><dd>{{ t.status | titlecase }}</dd>
+      <dt>Due</dt><dd>{{ t.dueDate | date: 'fullDate' }} ({{ t.dueDate | dueStatus: t.status }})</dd>
+    </dl>
+    <app-status-picker [(value)]="status" />
+    <p class="preview">Selected status: {{ status() | titlecase }}</p>
+    <div class="actions">
+      <button type="button" [disabled]="status() === t.status" (click)="save(t.id)">Save status</button>
+      <button type="button" class="secondary" (click)="svc.select(null)">Close</button>
+    </div>
   </div>
-</div>
+}
