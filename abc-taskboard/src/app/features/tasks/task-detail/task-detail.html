@@ -1,6 +1,7 @@
-@if (svc.selected(); as t) {
+<a routerLink="/tasks" class="back">← Back to tasks</a>
+@if (task(); as t) {
   <div class="detail">
-    <h4>{{ t.title | uppercase }}</h4>
+    <h2>{{ t.title | uppercase }}</h2>
     <p>{{ t.description }}</p>
     <dl>
       <dt>Priority</dt><dd>{{ t.priority | titlecase }}</dd>
@@ -8,10 +9,15 @@
       <dt>Due</dt><dd>{{ t.dueDate | date: 'fullDate' }} ({{ t.dueDate | dueStatus: t.status }})</dd>
     </dl>
     <app-status-picker [(value)]="status" />
-    <p class="preview">Selected status: {{ status() | titlecase }}</p>
     <div class="actions">
       <button type="button" [disabled]="status() === t.status" (click)="save(t.id)">Save status</button>
-      <button type="button" class="secondary" (click)="svc.select(null)">Close</button>
+      @if (access.canManage()) {
+        <a class="secondary" [routerLink]="['/tasks', t.id, 'edit']">Edit task</a>
+      }
     </div>
   </div>
+} @else if (svc.isLoading()) {
+  <p class="loading">Loading task…</p>
+} @else {
+  <p class="missing">Task {{ id() }} was not found.</p>
 }

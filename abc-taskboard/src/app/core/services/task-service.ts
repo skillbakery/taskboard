@@ -15,7 +15,6 @@ export class TaskService {
   private readonly _tasks = signal<Task[]>([]);
   private readonly _search = signal('');
   private readonly _selectedId = signal<number | null>(null);
-
   private readonly _isLoading = signal(false);
   private readonly _errorMessage = signal<string | null>(null);
 
@@ -23,7 +22,6 @@ export class TaskService {
   readonly tasks = this._tasks.asReadonly();
   readonly search = this._search.asReadonly();
   readonly selectedId = this._selectedId.asReadonly();
-
   readonly isLoading = this._isLoading.asReadonly();
   readonly errorMessage = this._errorMessage.asReadonly();
 
@@ -45,7 +43,6 @@ export class TaskService {
     const list = this._tasks();
     return ids === null ? list : list.filter(t => ids.includes(t.id));
   });
-
   readonly selected = computed(() => this._tasks().find(t => t.id === this._selectedId()) ?? null);
   readonly total = computed(() => this._tasks().length);
   readonly doneCount = computed(() => this._tasks().filter(t => t.status === 'done').length);
@@ -54,7 +51,6 @@ export class TaskService {
     const today = daysFromToday(0);
     return this._tasks().filter(t => t.status !== 'done' && t.dueDate < today).length;
   });
-
   readonly completion = computed(() => (this.total() === 0 ? 0 : this.doneCount() / this.total()));
 
   /** Asynchronous load. Returns a cold Observable: nothing happens until someone subscribes. */
@@ -64,7 +60,6 @@ export class TaskService {
     const source$: Observable<Task[]> = simulateFailure
       ? timer(600).pipe(switchMap(() => throwError(() => new Error('Could not load tasks. Please try again.'))))
       : of(SAMPLE_TASKS.map(t => ({ ...t }))).pipe(delay(600));
-
     return source$.pipe(
       tap({
         next: tasks => {

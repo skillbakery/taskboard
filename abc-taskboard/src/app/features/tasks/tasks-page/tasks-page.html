@@ -1,0 +1,22 @@
+<section class="page">
+  <div class="head">
+    <h2>Tasks</h2>
+    @if (access.canManage()) {
+      <a class="button" routerLink="/tasks/new">New task</a>
+    }
+  </div>
+  <label class="search">
+    Search titles
+    <input type="search" placeholder="Type to filter" [value]="svc.search()" (input)="onSearch($event)" />
+  </label>
+  <app-panel>
+    <h3 panel-header>All tasks ({{ svc.filtered().length }} of {{ svc.total() }})</h3>
+    <div panel-body>
+      @if (svc.isLoading()) {
+        <p class="loading" aria-live="polite">Loading tasks…</p>
+      } @else {
+        <app-task-list />
+      }
+    </div>
+  </app-panel>
+</section>

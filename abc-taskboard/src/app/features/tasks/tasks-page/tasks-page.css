@@ -1,0 +1,8 @@
+.page { display: grid; gap: 1rem; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+h2 { color: #781c1c; margin: 0; }
+h3[panel-header] { margin: 0; font-size: 1.05rem; color: #fff; }
+.search { display: flex; flex-direction: column; gap: 0.25rem; max-width: 320px; }
+.search input { padding: 0.4rem; }
+.loading { font-style: italic; color: #781c1c; }
+.button { background: #62151a; color: #fff; text-decoration: none; border-radius: 6px; padding: 0.45rem 0.9rem; }

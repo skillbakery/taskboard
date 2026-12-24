@@ -1,10 +1,6 @@
 <div class="list">
-  @for (t of svc.filtered(); track t.id) {
-    <app-task-card
-      [task]="t"
-      [active]="t.id === svc.selectedId()"
-      (picked)="svc.select($event)"
-      (completed)="svc.setStatus($event, 'done')" />
+  @for (t of visible(); track t.id) {
+    <app-task-card [task]="t" (picked)="open($event)" (completed)="svc.setStatus($event, 'done')" />
   } @empty {
     <p class="empty">No tasks match your search.</p>
   }

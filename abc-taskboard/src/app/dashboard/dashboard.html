@@ -1,13 +1,6 @@
 <section class="dashboard">
   <h2>Dashboard</h2>
 
-  @if (svc.errorMessage(); as message) {
-    <div class="error" role="alert">
-      {{ message }}
-      <button type="button" (click)="reload()">Retry</button>
-    </div>
-  }
- 
   <div class="tiles">
     <app-summary-tile label="Total" [value]="svc.total()" />
     <app-summary-tile label="Open" [value]="svc.openCount()" />
@@ -16,35 +9,15 @@
     <app-summary-tile label="Complete" [value]="(svc.completion() | percent: '1.0-0')??'0%'" />
   </div>
 
-  <div class="toolbar">
-  <label class="search">
-    Search titles
-    <input type="search" placeholder="Type to filter" [value]="svc.search()" (input)="onSearch($event)" />
-  </label>
-  <button type="button" class="secondary" (click)="reload(true)">Simulate failure</button>
-  </div>
-
-  <div class="layout">
-    <app-panel>
-      <h3 panel-header>Tasks ({{ svc.filtered().length }} of {{ svc.total() }})</h3>
-      <div panel-body>
-        @if (svc.isLoading()) {
-          <p class="loading" aria-live="polite">Loading tasks…</p>
-        } @else {
-          <app-task-list />
-        }
-      </div>
-    </app-panel>
-
-    <app-panel>
-      <h3 panel-header>Details</h3>
-      <div panel-body>
-        @if (svc.selected()) {
-          <app-task-detail />
-        } @else {
-          <p class="hint">Select a task to see its details.</p>
-        }
-      </div>
-    </app-panel>
-  </div>
+  <app-panel>
+    <h3 panel-header>Next open tasks</h3>
+    <div panel-body>
+      @if (svc.isLoading()) {
+        <p class="loading" aria-live="polite">Loading tasks…</p>
+      } @else {
+        <app-task-list [limit]="4" />
+        <a routerLink="/tasks" class="all">See all tasks →</a>
+      }
+    </div>
+  </app-panel>
 </section>

@@ -1,6 +1,10 @@
 <app-header />
 <main class="shell">
-  <app-dashboard />
+  @if (svc.errorMessage(); as message) {
+    <div class="error" role="alert">
+      {{ message }}
+      <button type="button" (click)="reload()">Retry</button>
+    </div>
+  }
+  <router-outlet />
 </main>
-
-<router-outlet />
