@@ -13,7 +13,7 @@
     <h3 panel-header>All tasks ({{ svc.filtered().length }} of {{ svc.total() }})</h3>
     <div panel-body>
       @if (svc.isLoading()) {
-        <p class="loading" aria-live="polite">Loading tasks…</p>
+        <app-spinner label="Loading tasks…" />
       } @else {
         <app-task-list />
       }

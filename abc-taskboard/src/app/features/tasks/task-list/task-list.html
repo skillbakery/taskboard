@@ -1,6 +1,6 @@
 <div class="list">
   @for (t of visible(); track t.id) {
-    <app-task-card [task]="t" (picked)="open($event)" (completed)="svc.setStatus($event, 'done')" />
+    <app-task-card [task]="t" (picked)="open($event)" (completed)="complete($event)" />
   } @empty {
     <p class="empty">No tasks match your search.</p>
   }

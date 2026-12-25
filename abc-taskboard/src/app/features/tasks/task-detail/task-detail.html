@@ -1,5 +1,11 @@
 <a routerLink="/tasks" class="back">← Back to tasks</a>
-@if (task(); as t) {
+@if (taskRes.isLoading()) {
+  <app-spinner label="Loading task…" />
+} @else if (notFound()) {
+  <p class="missing">Task {{ id() }} was not found.</p>
+} @else if (taskRes.error()) {
+  <p class="missing">The task could not be loaded. <button type="button" (click)="taskRes.reload()">Retry</button></p>
+} @else if (taskRes.value(); as t) {
   <div class="detail">
     <h2>{{ t.title | uppercase }}</h2>
     <p>{{ t.description }}</p>
@@ -13,11 +19,8 @@
       <button type="button" [disabled]="status() === t.status" (click)="save(t.id)">Save status</button>
       @if (access.canManage()) {
         <a class="secondary" [routerLink]="['/tasks', t.id, 'edit']">Edit task</a>
+        <button type="button" class="danger" (click)="remove(t)">Delete</button>
       }
     </div>
   </div>
-} @else if (svc.isLoading()) {
-  <p class="loading">Loading task…</p>
-} @else {
-  <p class="missing">Task {{ id() }} was not found.</p>
 }

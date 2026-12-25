@@ -1,0 +1,87 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Prepare onboarding pack",
+      "description": "Collect laptop, badge and welcome guide for the new analyst.",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-28",
+      "assigneeId": 2
+    },
+    {
+      "id": 2,
+      "title": "Renew software licences",
+      "description": "Confirm seat counts with finance and renew the design tool licences.",
+      "status": "in-progress",
+      "priority": "medium",
+      "dueDate": "2026-12-23",
+      "assigneeId": 1
+    },
+    {
+      "id": 3,
+      "title": "Book quarterly review room",
+      "description": "Reserve the large meeting room and order refreshments.",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-12-20",
+      "assigneeId": 3
+    },
+    {
+      "id": 4,
+      "title": "Fix login page typo",
+      "description": "The sign-in button label is misspelled on the staff portal.",
+      "status": "todo",
+      "priority": "medium",
+      "dueDate": "2026-12-25",
+      "assigneeId": 2
+    },
+    {
+      "id": 5,
+      "title": "Draft customer survey",
+      "description": "Write ten questions for the service satisfaction survey.",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2027-01-01",
+      "assigneeId": 3
+    },
+    {
+      "id": 7,
+      "title": "Update security training",
+      "description": "Refresh the phishing module with current examples.",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-24",
+      "assigneeId": 1
+    },
+    {
+      "id": 8,
+      "title": "Order team laptops",
+      "description": "Request quotes for six replacement laptops for the support team.",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-12-22",
+      "assigneeId": 2
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Priya Shah",
+      "email": "priya.shah@abccorp.example",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Daniel Kim",
+      "email": "daniel.kim@abccorp.example",
+      "role": "member"
+    },
+    {
+      "id": 3,
+      "name": "Maria Lopez",
+      "email": "maria.lopez@abccorp.example",
+      "role": "member"
+    }
+  ]
+}

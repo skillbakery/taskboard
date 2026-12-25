@@ -1,3 +1,4 @@
 .shell { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
 .error { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: 8px; background: #fef1d9; color: #62151a; border: 1px solid #e84c22; }
 .error button { background: #62151a; color: #fff; border: 0; border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer; }
+.error .actions { display: flex; gap: 0.5rem; } .error .dismiss { background: #fff; color: #62151a; border: 1px solid #62151a; font-weight: bold; }

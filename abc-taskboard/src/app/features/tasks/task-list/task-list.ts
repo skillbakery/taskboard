@@ -22,6 +22,11 @@ export class TaskList {
     return n === null ? list : list.filter(t => t.status !== 'done').slice(0, n);
   });
 
+  protected complete(id: number): void {
+    // HTTP Observables complete after one response, so this subscription ends by itself.
+    this.svc.setStatus(id, 'done').subscribe({ error: () => {} });
+  }
+
   protected open(id: number): void {
     // Navigating in code with the Router service.
     this.router.navigate(['/tasks', id]);

@@ -9,3 +9,4 @@ button { background: #62151a; color: #fff; border: 0; border-radius: 6px; paddin
 button:disabled { opacity: 0.5; cursor: default; }
 a.secondary { color: #62151a; border: 1px solid #62151a; border-radius: 6px; padding: 0.35rem 0.8rem; text-decoration: none; }
 .loading, .missing { font-style: italic; color: #781c1c; }
+button.danger { background: #e84c22; font-weight: bold; }

@@ -11,6 +11,8 @@ export interface Task {
   description: string;
   status: TaskStatus;
   priority: TaskPriority;
-  /** ISO calendar date, for example the value an <input type="date"> produces. */
+  /** ISO calendar date (yyyy-mm-dd). */
   dueDate: string;
+  /** Optional: the user responsible. Absent or null means unassigned. */
+  assigneeId?: number | null;
 }

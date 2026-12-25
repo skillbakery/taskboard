@@ -2,8 +2,11 @@
 <main class="shell">
   @if (svc.errorMessage(); as message) {
     <div class="error" role="alert">
-      {{ message }}
-      <button type="button" (click)="reload()">Retry</button>
+      <span>{{ message }}</span>
+      <span class="actions">
+        <button type="button" (click)="reload()">Retry</button>
+        <button type="button" class="dismiss" aria-label="Dismiss" (click)="svc.clearError()">×</button>
+      </span>
     </div>
   }
   <router-outlet />
