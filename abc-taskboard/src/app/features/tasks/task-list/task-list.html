@@ -1,7 +1,31 @@
+@if (limit() === null) {
+  <form class="filters" novalidate>
+    <label>
+      Status
+      <select [formField]="filterForm.status">
+        <option value="all">All</option>
+        <option value="todo">To do</option>
+        <option value="in-progress">In progress</option>
+        <option value="done">Done</option>
+      </select>
+    </label>
+    <label>
+      Priority
+      <select [formField]="filterForm.priority">
+        <option value="all">All</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
+    <button type="button" class="secondary" (click)="clearFilters()">Clear</button>
+    <span class="count">{{ visible().length }} shown</span>
+  </form>
+}
 <div class="list">
   @for (t of visible(); track t.id) {
     <app-task-card [task]="t" (picked)="open($event)" (completed)="complete($event)" />
   } @empty {
-    <p class="empty">No tasks match your search.</p>
+    <p class="empty">No tasks match your search and filters.</p>
   }
 </div>

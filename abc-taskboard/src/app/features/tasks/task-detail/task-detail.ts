@@ -24,11 +24,9 @@ export class TaskDetail implements OnInit, OnDestroy {
 
   // Declarative, read-only loading: re-requests whenever id() changes.
   protected readonly taskRes = httpResource<Task>(() => `${environment.apiUrl}/tasks/${this.id()}`);
-
   protected readonly notFound = computed(
     () => (this.taskRes.error() as HttpErrorResponse | undefined)?.status === 404
   );
-
   protected readonly status = linkedSignal(() => this.taskRes.value()?.status ?? 'todo');
 
   ngOnInit(): void {
@@ -42,7 +40,7 @@ export class TaskDetail implements OnInit, OnDestroy {
   protected save(id: number): void {
     this.svc.setStatus(id, this.status()).subscribe({
       next: () => this.taskRes.reload(),
-      error: () => { }
+      error: () => {}
     });
   }
 
@@ -52,7 +50,7 @@ export class TaskDetail implements OnInit, OnDestroy {
     }
     this.svc.remove(task.id).subscribe({
       next: () => this.router.navigate(['/tasks']),
-      error: () => { }
+      error: () => {}
     });
   }
 }

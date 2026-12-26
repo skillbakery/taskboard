@@ -1,1 +1,73 @@
-<p>task-form works!</p>
+<section class="form-page">
+  <h2>{{ mode() === 'edit' ? 'Edit task ' + id() : 'New task' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      Title
+      <input type="text" formControlName="title" />
+    </label>
+    @let title = form.controls.title;
+    @if (title.touched && title.errors?.['required']) {
+      <p class="error">A title is required.</p>
+    } @else if (title.touched && title.errors?.['minlength']) {
+      <p class="error">Use at least 3 characters.</p>
+    }
+
+    <label>
+      Description
+      <textarea rows="4" formControlName="description"></textarea>
+    </label>
+    <p class="hint">{{ form.controls.description.value.length }} / 500</p>
+    @if (form.controls.description.dirty && form.controls.description.errors?.['maxlength']) {
+      <p class="error">Keep the description under 500 characters.</p>
+    }
+
+    <div class="row">
+      <label>
+        Status
+        <select formControlName="status">
+          <option value="todo">To do</option>
+          <option value="in-progress">In progress</option>
+          <option value="done">Done</option>
+        </select>
+      </label>
+      <label>
+        Priority
+        <select formControlName="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>
+        Due date
+        <input type="date" formControlName="dueDate" />
+      </label>
+      <label>
+        Assignee
+        <select formControlName="assigneeId">
+          <option [ngValue]="null">Unassigned</option>
+          @for (u of users.value() ?? []; track u.id) {
+            <option [ngValue]="u.id">{{ u.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @let due = form.controls.dueDate;
+    @if (due.touched && due.errors?.['required']) {
+      <p class="error">Choose a due date.</p>
+    } @else if (due.touched && due.errors?.['pastDate']) {
+      <p class="error">The due date cannot be in the past.</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid || saving()">Save</button>
+      <button type="button" class="secondary" (click)="resetForm()">Reset</button>
+      <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+  <a routerLink="/tasks" class="back">← Back to tasks</a>
+</section>

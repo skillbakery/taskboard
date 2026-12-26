@@ -1,0 +1,14 @@
+.form-page { max-width: 640px; background: #fff; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 2px 6px rgb(0 0 0 / 15%); }
+h2 { color: #781c1c; margin-top: 0; }
+form { display: grid; gap: 0.5rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: bold; color: #62151a; }
+input, textarea, select { font: inherit; padding: 0.45rem; border: 1px solid #bbb; border-radius: 6px; font-weight: normal; color: #000; }
+input.ng-invalid.ng-touched, textarea.ng-invalid.ng-dirty { border-color: #e84c22; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.error { color: #b3261e; margin: 0; font-size: 0.9rem; }
+.hint { color: #555; margin: 0; font-size: 0.8rem; text-align: right; }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+button { background: #62151a; color: #fff; border: 0; border-radius: 6px; padding: 0.45rem 1rem; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: #fff; color: #62151a; border: 1px solid #62151a; }
+.back { display: inline-block; margin-top: 1rem; color: #62151a; }
